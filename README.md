@@ -21,7 +21,7 @@
 
 ## Установка
 
-Нужен установленный Mozilla Firefox. На этой машине тесты также умеют использовать локальный Firefox из Playwright, если он найден.
+Нужен установленный Mozilla Firefox.
 
 ```bash
 pip install -r requirements.txt
