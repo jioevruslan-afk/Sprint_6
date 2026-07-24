@@ -1,3 +1,4 @@
+import allure
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 
@@ -33,6 +34,7 @@ class OrderPageLocators:
 
 
 class OrderPage(BasePage):
+    @allure.step("Fill customer form")
     def fill_customer_form(self, data):
         self.set_text(OrderPageLocators.FIRST_NAME_INPUT, data["first_name"])
         self.set_text(OrderPageLocators.LAST_NAME_INPUT, data["last_name"])
@@ -42,6 +44,7 @@ class OrderPage(BasePage):
         self.set_text(OrderPageLocators.PHONE_INPUT, data["phone"])
         self.click(OrderPageLocators.NEXT_BUTTON)
 
+    @allure.step("Fill rent form")
     def fill_rent_form(self, data):
         self.set_text(OrderPageLocators.DELIVERY_DATE_INPUT, data["date"])
         self.wait_visible(OrderPageLocators.DELIVERY_DATE_INPUT).send_keys(Keys.ENTER)
@@ -50,9 +53,11 @@ class OrderPage(BasePage):
         self.click(OrderPageLocators.scooter_color(data["color"]))
         self.set_text(OrderPageLocators.COMMENT_INPUT, data["comment"])
 
+    @allure.step("Confirm order")
     def confirm_order(self):
         self.click(OrderPageLocators.ORDER_BUTTON)
         self.click(OrderPageLocators.CONFIRM_ORDER_BUTTON)
 
+    @allure.step("Check success modal is visible")
     def is_success_modal_visible(self):
         return self.wait_visible(OrderPageLocators.SUCCESS_MODAL).is_displayed()
